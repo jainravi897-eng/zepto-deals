@@ -377,8 +377,12 @@ async (args) => {
         credentials: 'include',
         body: bodyStr
       });
-      if (!res.ok) break;
-      json = await res.json();
+      if (!res.ok) {
+  console.log('Zepto API HTTP status:', res.status);
+  break;
+}
+
+json = await res.json();
     } catch (e) {
       break;
     }
