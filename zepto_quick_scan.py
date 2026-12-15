@@ -518,6 +518,8 @@ async def scan_quick_deals(categories: list = None, max_pages: int = None, max_p
             cat_products = []
             for attempt in range(2):
                 try:
+                    page.on("console", lambda msg: log("[Browser] " + msg.text))
+                    
                     cat_products = await page.evaluate(JS_SCANNER_SCRIPT, {
                         'query': cat,
                         'maxPages': max_pages,
